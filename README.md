@@ -4,7 +4,7 @@ A polished desktop-first file organization dashboard built with Python, Flask, H
 
 ## Preview
 
-![Clearspace Desktop App](screenshots/clearspace.png)
+![Clearspace Desktop App](Screenshots/clearspace.png)
 
 ## Features
 
