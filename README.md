@@ -2,9 +2,6 @@
 
 A polished desktop-first file organization dashboard built with Python, Flask, HTML, CSS, JavaScript and optional local AI through Ollama.
 
-## Preview
-
-![Clearspace Desktop App](Screenshots/clearspace.png)
 
 ## Features
 
