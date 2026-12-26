@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clearspace — Digital Declutter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">C</div><span>clearspace</span></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav>
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+      <button class="nav-item" data-view="files"><span class="nav-icon">▤</span> File explorer</button>
+      <button class="nav-item" data-view="duplicates"><span class="nav-icon">⧉</span> Duplicate finder</button>
+      <button class="nav-item" data-view="assistant"><span class="nav-icon">✧</span> AI assistant</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-card"><span class="status-dot"></span><div><b>Local workspace</b><small>Your files stay on this device</small></div></div>
+      <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Settings</button>
+      <div class="profile"><div class="avatar">Y</div><div><b>Your workspace</b><small>Personal edition</small></div><span class="more">···</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">YOUR DIGITAL SPACE</div><h1 id="page-title">A little more clarity.</h1></div>
+      <div class="top-actions"><span class="local-pill"><i></i> On-device workspace</span><button class="icon-button" title="Notifications">♧</button></div>
+    </header>
+
+    <section class="view active" id="view-overview">
+      <div class="welcome-card">
+        <div class="welcome-copy"><span class="mini-tag">✦ YOUR SPACE, REIMAGINED</span><h2>Make room for<br><em>what matters.</em></h2><p>A calmer digital life starts with one small step. Scan a folder and discover what is taking up space.</p>
+          <div class="folder-entry"><input id="folder-input" type="text" placeholder="Enter a folder path, e.g. C:\Users\You\Downloads"><button class="browse-btn" id="browse-btn">Browse</button><button class="primary-btn" id="scan-btn">Scan folder <span>↗</span></button></div>
+          <div class="hint">Your files are scanned locally. Nothing is uploaded.</div>
+        </div>
+        <div class="orb-wrap"><div class="orb"><div class="orb-inner"></div><span class="orb-star s1">✦</span><span class="orb-star s2">✧</span><span class="orb-star s3">·</span></div><div class="orb-caption">LESS CLUTTER. MORE FOCUS.</div></div>
+      </div>
+
+      <div class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h3>Your digital overview</h3></div><span class="muted" id="scan-label">No folder scanned yet</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total files</span><span class="stat-icon lavender">▤</span></div><strong id="total-files">—</strong><small>In your selected folder</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Space reviewed</span><span class="stat-icon gold">◈</span></div><strong id="total-size">—</strong><small>Combined file size</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Categories</span><span class="stat-icon green">▦</span></div><strong id="category-count">—</strong><small>Types of files found</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Duplicate groups</span><span class="stat-icon blue">⧉</span></div><strong id="duplicate-count">—</strong><small>Run a duplicate scan</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel category-panel"><div class="panel-head"><div><div class="eyebrow">FILE BREAKDOWN</div><h3>What's in your space</h3></div><span class="panel-mark">✧</span></div><div id="category-list" class="empty-state">Scan a folder to see your file categories.</div></article>
+        <article class="panel tip-panel"><div class="tip-icon">✦</div><div class="eyebrow">A CLEARSPACE NOTE</div><h3>Small steps make<br>space for big ideas.</h3><p>Start with one folder. Review what you have, find what you need, and decide what deserves a place.</p><button class="text-btn" data-go="assistant">Talk to Clearspace AI <span>→</span></button></article>
+      </div>
+    </section>
+
+    <section class="view" id="view-files">
+      <div class="toolbar"><div><div class="eyebrow">YOUR COLLECTION</div><h2>File explorer</h2></div><input id="file-search" class="search-input" placeholder="Search files..."></div>
+      <div class="panel table-panel"><div class="table-toolbar"><span id="file-count-label">No files loaded</span><select id="category-filter"><option value="All">All categories</option><option>Documents</option><option>Images</option><option>Media</option><option>Archives</option><option>Code</option><option>Other</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>NAME</th><th>CATEGORY</th><th>SIZE</th><th>LAST MODIFIED</th></tr></thead><tbody id="file-table"><tr><td colspan="4" class="empty-cell">Scan a folder to see your files here.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-duplicates">
+      <div class="toolbar"><div><div class="eyebrow">RECLAIM YOUR CLARITY</div><h2>Duplicate finder</h2><p class="subline">Find identical files by content hash. Nothing is deleted.</p></div><button class="primary-btn" id="duplicate-scan-btn">Find duplicates ↗</button></div>
+      <div class="panel duplicate-panel" id="duplicate-results"><div class="empty-state large"><div class="empty-art">⧉</div><h3>A little déjà vu?</h3><p>Scan your selected folder to find files with identical content.</p></div></div>
+    </section>
+
+    <section class="view" id="view-assistant">
+      <div class="toolbar"><div><div class="eyebrow">A THOUGHTFUL HELPER</div><h2>Clearspace AI</h2><p class="subline">A local assistant for your digital organization.</p></div><span class="model-pill">✦ {{ model }}</span></div>
+      <div class="assistant-layout"><div class="panel chat-panel"><div class="chat-head"><div class="ai-avatar">✧</div><div><b>Clearspace AI</b><small><i class="status-dot"></i> Local Ollama connection</small></div><span class="secure-label">PRIVATE BY DESIGN</span></div><div id="chat-messages" class="chat-messages"><div class="message ai"><div class="message-avatar">✧</div><div class="bubble"><b>Hello, I'm Clearspace.</b><p>Tell me what feels cluttered, and I'll help you create a thoughtful plan to organize your digital space.</p></div></div></div><div class="suggestions"><button class="suggestion">How should I organize my Downloads folder?</button><button class="suggestion">Give me a simple weekly cleanup routine.</button></div><form id="chat-form" class="chat-form"><input id="chat-input" placeholder="Ask anything about organizing your files..." autocomplete="off"><button type="submit">↑</button></form></div>
+        <aside class="panel context-panel"><div class="eyebrow">CURRENT CONTEXT</div><h3>Your workspace</h3><div id="ai-context"><p class="muted">Scan a folder to give AI a little context.</p></div><div class="privacy-note"><span>♧</span><div><b>Your privacy matters</b><p>Only folder and file metadata is sent to your local Ollama model. File contents are not uploaded.</p></div></div></aside></div>
+    </section>
+
+    <section class="view" id="view-settings"><div class="toolbar"><div><div class="eyebrow">MAKE IT YOURS</div><h2>Settings</h2></div></div><div class="panel settings-panel"><div class="setting-row"><div><b>AI model</b><p>Model used by your local Ollama installation.</p></div><span class="model-pill">{{ model }}</span></div><div class="setting-row"><div><b>Ollama endpoint</b><p>Local API address for AI requests.</p></div><code>http://localhost:11434</code></div><div class="setting-row"><div><b>Privacy mode</b><p>File scanning happens on your computer. No files are uploaded.</p></div><span class="privacy-status">● Local only</span></div><div class="setting-row"><div><b>Safe organization</b><p>Clearspace only scans and suggests. It never deletes or moves files automatically.</p></div><span class="privacy-status">Enabled</span></div></div></section>
+
+    <footer>Made for a calmer digital life <span>✦</span><span class="footer-right">CLEARSPACE © 2025</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
